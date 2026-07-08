@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Renk sistemi — Arome paleti (template'in 5 değişkeni) ─── */
+:root {
+  --primary: #2A2119;              /* derin espresso — koyu section / nav / footer (daha az kahve ağırlık) */
+  --accent:  #C4863A;              /* amber-karamel — sıcak accent (buton / vurgu)                        */
+  --light:   #F6EFDD;              /* krem — beyazın sıcak tonu, BASKIN açık zemin                        */
+  --ink:     #241C15;              /* espresso — yazı (saf siyah değil)                                   */
+  --muted:   rgba(37, 28, 19, 0.48); /* soluk metin                                                      */
+
+  /* Ek tonlar — dengeyi kuran renkler (section/hover/denge işinde) */
+  --cream-yellow: #EAC36A;         /* donut kreması — sıcak mikro vurgu */
+  --sage:         #567F4C;         /* sage yeşil — yan accent + nav hover (dengeleyici) */
+  --surface-alt:  #E3D1C1;         /* latte/sütlü kahve — açık kahverengi zemin */
+}
+
+/* ─── Temel ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--light);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Navbar link hover ─────────────────────────────────────────
+   Hover'da harfler yukarı kalkar ve amber çizgi soldan sağa açılır. */
+.nav-link { position: relative; display: inline-block; padding-bottom: 2px; }
+.nav-link .nl-label {
+  display: inline-block;
+  color: var(--light);
+  transition: transform .4s cubic-bezier(.2,.7,.15,1), color .32s ease;
+}
+.nav-link .nl-hem {
+  position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .45s cubic-bezier(.2,.7,.15,1);
+}
+.nav-link:hover .nl-label,
+.nav-link:focus-visible .nl-label { transform: translateY(-3px); color: var(--accent); }
+.nav-link:hover .nl-hem,
+.nav-link:focus-visible .nl-hem { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-link .nl-label, .nav-link .nl-hem { transition: none; }
+}
+
+/* ─── Menu Link Ok (FlexB vs) ─── */
+.menu-link .menu-link-ok {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.menu-link:hover .menu-link-ok {
+  transform: translateX(4px);
+}
+
+/* ─── Marquee keyframes (MusteriYorumlari) ─── */
+@keyframes scrollLeft {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Scrollbar gizle (carousel'lar için) ─── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Kategori Bento (FlexA) ─── */
+.kategori-bento{
+  display:grid; gap:1rem;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,minmax(200px,1fr));
+  grid-auto-flow:dense;
+}
+@media (max-width:768px){
+  .kategori-bento{
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:auto;
+    grid-template-areas:
+      "amiral amiral"
+      "s1 s2"
+      "s3 s4"
+      "s5 s5";
+  }
+}
+
+.kat-tik{
+  position:absolute; top:0.9rem; right:0.9rem; width:18px; height:18px; border-radius:3px;
+  background:var(--accent);
+  box-shadow:0 0 0 1px rgba(36, 28, 21, .12), 0 6px 18px rgba(196, 134, 58, .24);
+  opacity:0; transform:scale(0.7);
+  transition:opacity .3s ease, transform .3s ease;
+}
+.kat-kart:hover .kat-tik{ opacity:1; transform:scale(1); }
+.kat-kart img{ transition:transform .6s cubic-bezier(.2,.7,.15,1); } /* ease-out */
+.kat-kart:hover img{ transform:scale(1.05); }
+.kat-kart .kat-ad{ transition:color .32s ease; }
+.kat-kart:hover .kat-ad{ color:var(--accent); }
+@media (prefers-reduced-motion:reduce){ .kat-kart img,.kat-tik,.kat-ad{transition:none;} }
